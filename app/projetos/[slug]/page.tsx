@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FaGithub } from "react-icons/fa";
 import { HiArrowLeft, HiArrowRight, HiArrowUpRight } from "react-icons/hi2";
 import { SiteFooter, StatusBadge } from "@/app/components/portfolio/Sections";
 import { SiteHeader } from "@/app/components/portfolio/SiteHeader";
@@ -69,6 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
         headline: `${c.name}: estudo de caso`,
         description: c.tagline,
         url: pageUrl,
+        sameAs: [c.repo],
         inLanguage: "pt-BR",
         keywords: c.stack.join(", "),
         image: c.images?.[0] ? `${siteUrl}${c.images[0].src}` : undefined,
@@ -104,16 +106,26 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
           <h1 className="mt-4 text-4xl font-semibold tracking-tight text-[var(--pf-text)] sm:text-5xl">{c.name}</h1>
           <p className="mt-3 max-w-3xl text-lg text-[var(--pf-muted)]">{c.tagline}</p>
-          {c.url ? (
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            {c.url ? (
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--pf-accent)]"
+              >
+                {c.url.replace("https://", "")} <HiArrowUpRight aria-hidden />
+              </a>
+            ) : null}
             <a
-              href={c.url}
+              href={c.repo}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--pf-accent)]"
+              className="pf-btn pf-btn-ghost !py-2 text-sm"
             >
-              {c.url.replace("https://", "")} <HiArrowUpRight aria-hidden />
+              <FaGithub aria-hidden /> Arquitetura e diagramas no GitHub <HiArrowUpRight aria-hidden />
             </a>
-          ) : null}
+          </div>
         </header>
 
         {c.images?.length ? (

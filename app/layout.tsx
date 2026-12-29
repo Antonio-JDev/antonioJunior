@@ -21,15 +21,18 @@ const onest = Onest({
 });
 
 import { siteUrl } from "@/app/lib/site";
-const title = "Antonio Junior · Desenvolvedor Full-Stack";
+const title = "Antonio Junior · Desenvolvedor Back-end e AI Engineer";
 const description =
-  "Desenvolvedor Full-Stack em Itajaí, SC. Node.js, TypeScript, Go, .NET e IA aplicada (RAG, tool calling, MCP). Estudos de caso de ERP, SaaS multi-tenant, integração bancária com mTLS e emissão fiscal em produção.";
+  "Desenvolvedor Back-end e AI Engineer (full-stack) em Itajaí, SC. Node.js, TypeScript, Go, .NET e IA aplicada (RAG, tool calling, MCP). Estudos de caso de ERP, SaaS multi-tenant, integração bancária com mTLS e emissão fiscal em produção.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: "%s · Antonio Junior" },
   description,
   keywords: [
+    "desenvolvedor back-end",
+    "desenvolvedor back-end pleno",
+    "AI engineer",
     "desenvolvedor full-stack",
     "Node.js",
     "TypeScript",

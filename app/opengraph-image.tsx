@@ -11,7 +11,7 @@ export default function Image() {
     <OgCard
       eyebrow="Disponível para vagas · Itajaí, SC"
       title={profile.name}
-      subtitle="Full-Stack · Node.js, TypeScript, Go, .NET e IA aplicada"
+      subtitle="Back-end e AI Engineer · Node.js, TypeScript, Go, .NET"
       chips={["ERP", "SaaS multi-tenant", "RAG + pgvector", "MCP", "Docker"]}
     />,
     size,

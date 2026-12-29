@@ -4,7 +4,7 @@
 export const profile = {
   name: "Antonio Junior dos Santos",
   shortName: "Antonio Junior",
-  role: "Desenvolvedor Full-Stack",
+  role: "Desenvolvedor Back-end e AI Engineer",
   focus: "Node.js · TypeScript · Go · .NET · IA aplicada",
   location: "Itajaí, SC",
   availability: "Aberto a vagas CLT ou PJ · remoto, híbrido ou presencial",
@@ -39,6 +39,7 @@ export type CaseStudy = {
   role: string;
   roleDetail: string;
   url?: string;
+  repo: string; // repositório público com arquitetura e diagramas
   cover?: { src: string; alt: string }; // tela de login, usada no cartão da home
   images?: { src: string; alt: string }[]; // dashboard e outro módulo, no estudo de caso
   problem: string;
@@ -52,6 +53,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "s3e-system-pro",
+    repo: "https://github.com/Antonio-JDev/s3e-system-pro-architecture",
     name: "S3E System PRO",
     tagline: "ERP com assistente de IA para uma empresa de engenharia elétrica",
     status: "Em produção",
@@ -116,6 +118,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "grappy",
+    repo: "https://github.com/Antonio-JDev/grappy-architecture",
     name: "Grappy",
     tagline: "SaaS de ERP + e-commerce multi-tenant e multi-filial",
     status: "Em produção",
@@ -181,6 +184,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "honorarios-contabeis",
+    repo: "https://github.com/Antonio-JDev/honorarios-contabeis-architecture",
     name: "Honorários Contábeis",
     tagline: "Cobrança bancária com emissão automática de NFS-e para um escritório de contabilidade",
     status: "Em produção",
@@ -243,6 +247,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "gateway-fiscal",
+    repo: "https://github.com/Antonio-JDev/gateway-fiscal-architecture",
     name: "Gateway Fiscal 2J",
     tagline: "API própria de emissão fiscal em C#/.NET com a ACBrLib como motor",
     status: "Em desenvolvimento",
@@ -295,6 +300,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "thelive",
+    repo: "https://github.com/Antonio-JDev/thelive-architecture",
     name: "TheLive",
     tagline: "Transmissão ao vivo para várias plataformas ao mesmo tempo",
     status: "Funcional",
@@ -348,6 +354,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "gemlink",
+    repo: "https://github.com/Antonio-JDev/gemlink-architecture",
     name: "GEMLink",
     tagline: "Marketplace de gemas e metais preciosos com sigilo entre as partes",
     status: "Em produção",
@@ -389,6 +396,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "pd-gesso-financy",
+    repo: "https://github.com/Antonio-JDev/pd-gesso-financy-architecture",
     name: "PD Gesso Financy",
     tagline: "Gestão financeira e operacional para uma empreiteira de drywall",
     status: "Em produção",
