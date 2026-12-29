@@ -7,6 +7,7 @@ import { SiteFooter, StatusBadge } from "@/app/components/portfolio/Sections";
 import { SiteHeader } from "@/app/components/portfolio/SiteHeader";
 import { Reveal } from "@/app/components/motion/Reveal";
 import { caseStudies, getCaseStudy, profile } from "@/app/lib/portfolio-data";
+import { siteUrl } from "@/app/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,10 +21,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = getCaseStudy(slug);
   if (!c) return {};
+  const title = `${c.name}: estudo de caso`;
+  const description = `${c.tagline}. ${c.problem}`.slice(0, 300);
   return {
-    title: `${c.name}: estudo de caso`,
-    description: `${c.tagline}. ${c.problem}`,
+    title,
+    description,
+    keywords: [c.name, ...c.stack, "estudo de caso", "Antonio Junior"],
     alternates: { canonical: `/projetos/${c.slug}` },
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      siteName: "Antonio Junior · Portfólio",
+      url: `/projetos/${c.slug}`,
+      title,
+      description,
+    },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -45,9 +58,36 @@ export default async function CaseStudyPage({ params }: Props) {
 
   const index = caseStudies.findIndex((x) => x.slug === c.slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const pageUrl = `${siteUrl}/projetos/${c.slug}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${pageUrl}#projeto`,
+        name: c.name,
+        headline: `${c.name}: estudo de caso`,
+        description: c.tagline,
+        url: pageUrl,
+        inLanguage: "pt-BR",
+        keywords: c.stack.join(", "),
+        image: c.images?.[0] ? `${siteUrl}${c.images[0].src}` : undefined,
+        author: { "@type": "Person", name: profile.name, url: siteUrl },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Projetos", item: `${siteUrl}/#projetos` },
+          { "@type": "ListItem", position: 3, name: c.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="pf">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <main className="pf-container max-w-5xl pb-20 pt-10">
         <Link href="/#projetos" className="inline-flex items-center gap-1.5 text-sm text-[var(--pf-muted)] hover:text-[var(--pf-text)]">

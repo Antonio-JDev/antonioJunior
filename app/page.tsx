@@ -8,17 +8,29 @@ import {
   StackSection,
 } from "@/app/components/portfolio/Sections";
 import { SiteHeader } from "@/app/components/portfolio/SiteHeader";
-import { profile } from "@/app/lib/portfolio-data";
+import { caseStudies, profile } from "@/app/lib/portfolio-data";
+import { siteUrl } from "@/app/lib/site";
 
 const personJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  jobTitle: profile.role,
-  address: { "@type": "PostalAddress", addressLocality: "Itajaí", addressRegion: "SC", addressCountry: "BR" },
-  url: "https://antonio-junior.vercel.app",
-  sameAs: [profile.github],
-  alumniOf: "Univali",
+  "@type": "ProfilePage",
+  url: siteUrl,
+  inLanguage: "pt-BR",
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}#pessoa`,
+    name: profile.name,
+    jobTitle: profile.role,
+    description: profile.summary,
+    image: `${siteUrl}${profile.photo}`,
+    email: `mailto:${profile.email}`,
+    address: { "@type": "PostalAddress", addressLocality: "Itajaí", addressRegion: "SC", addressCountry: "BR" },
+    url: siteUrl,
+    sameAs: [profile.github],
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Univali" },
+    knowsAbout: ["Node.js", "TypeScript", "NestJS", "Go", "C#", ".NET", "PostgreSQL", "Docker", "RAG", "MCP"],
+    workExample: caseStudies.map((c) => ({ "@type": "CreativeWork", name: c.name, url: `${siteUrl}/projetos/${c.slug}` })),
+  },
 };
 
 export default function Home() {

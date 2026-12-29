@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 export const metadata = {
   title: "Admin",
   description: "Painel administrativo do portfolio",
+  robots: { index: false, follow: false },
 };
 
 export default async function AdminPage() {

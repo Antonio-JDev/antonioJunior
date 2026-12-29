@@ -20,7 +20,7 @@ const onest = Onest({
   display: "swap",
 });
 
-const siteUrl = "https://antonio-junior.vercel.app";
+import { siteUrl } from "@/app/lib/site";
 const title = "Antonio Junior · Desenvolvedor Full-Stack";
 const description =
   "Desenvolvedor Full-Stack em Itajaí, SC. Node.js, TypeScript, Go, .NET e IA aplicada (RAG, tool calling, MCP). Estudos de caso de ERP, SaaS multi-tenant, integração bancária com mTLS e emissão fiscal em produção.";
@@ -50,13 +50,14 @@ export const metadata: Metadata = {
     type: "profile",
     locale: "pt_BR",
     url: siteUrl,
+    siteName: "Antonio Junior · Portfólio",
     title,
     description,
-    images: [{ url: "/assets/images/antonio-junior-foto.png", alt: "Antonio Junior dos Santos" }],
   },
   alternates: { canonical: "/" },
   icons: { icon: [{ url: "/favicon.ico", sizes: "any" }] },
-  twitter: { card: "summary", title, description },
+  twitter: { card: "summary_large_image", title, description },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export default function RootLayout({
