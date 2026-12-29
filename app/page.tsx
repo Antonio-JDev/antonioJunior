@@ -1,43 +1,43 @@
-import { AboutSection } from "@/app/components/AboutSection";
-import { ContactSection } from "@/app/components/ContactSection";
-import { CtaSection } from "@/app/components/CtaSection";
-import { FaqSection } from "@/app/components/FaqSection";
-import { HeaderNav } from "@/app/components/HeaderNav";
-import { HeroSection } from "@/app/components/HeroSection";
-import { PageBackdrop } from "@/app/components/PageBackdrop";
-import { PremiumCursor } from "@/app/components/PremiumCursor";
-import { ProcessSection } from "@/app/components/ProcessSection";
-import { ProjectsSection } from "@/app/components/ProjectsSection";
-import { ScrollToTopButton } from "@/app/components/ScrollToTopButton";
-import { ServicesSection } from "@/app/components/ServicesSection";
-import { SiteFooter } from "@/app/components/SiteFooter";
-import { SkillsSection } from "@/app/components/SkillsSection";
-import { StatsSection } from "@/app/components/StatsSection";
-import { WhyAjSection } from "@/app/components/WhyAjSection";
+import { Hero } from "@/app/components/portfolio/Hero";
+import {
+  AiSection,
+  ContactSection,
+  ExperienceSection,
+  ProjectsSection,
+  SiteFooter,
+  StackSection,
+} from "@/app/components/portfolio/Sections";
+import { SiteHeader } from "@/app/components/portfolio/SiteHeader";
+import { profile } from "@/app/lib/portfolio-data";
 
-export const dynamic = "force-dynamic";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  address: { "@type": "PostalAddress", addressLocality: "Itajaí", addressRegion: "SC", addressCountry: "BR" },
+  url: "https://antonio-junior.vercel.app",
+  sameAs: [profile.github],
+  alumniOf: "Univali",
+};
 
-export default async function Home() {
+export default function Home() {
   return (
-    <div className="site-shell relative flex min-h-full flex-1 flex-col">
-      <PageBackdrop />
-      <PremiumCursor />
-      <main className="layout-shell relative z-1 mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-8 px-4 py-6 sm:gap-10 sm:px-6 lg:px-8">
-        <HeaderNav />
-        <HeroSection />
-        <ServicesSection />
-        <ProcessSection />
-        <WhyAjSection />
-        <StatsSection />
-        <AboutSection />
+    <div className="pf">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+        Pular para o conteúdo
+      </a>
+      <SiteHeader />
+      <main id="conteudo">
+        <Hero />
         <ProjectsSection />
-        <SkillsSection />
-        <FaqSection />
-        <CtaSection />
+        <AiSection />
+        <ExperienceSection />
+        <StackSection />
         <ContactSection />
-        <SiteFooter />
-        <ScrollToTopButton />
       </main>
+      <SiteFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </div>
   );
 }

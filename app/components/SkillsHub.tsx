@@ -7,7 +7,7 @@ import {
   type SkillNode,
 } from "@/app/lib/skills-data";
 import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
-import { HiOutlineCode, HiPlus } from "react-icons/hi";
+import { HiOutlineCode } from "react-icons/hi";
 
 type ConnectionPath = {
   d: string;
@@ -58,9 +58,6 @@ function SkillCard({ skill, compact = false }: { skill: SkillNode; compact?: boo
         <p className="skills-hub-card-title">{skill.name}</p>
         {skill.subtitle ? <p className="skills-hub-card-subtitle">{skill.subtitle}</p> : null}
       </div>
-      <button type="button" className="skills-hub-card-action" aria-label={`Detalhes de ${skill.name}`}>
-        <HiPlus />
-      </button>
     </article>
   );
 }
@@ -223,9 +220,9 @@ function SkillsOrbitDesktop({
               x2={path.cardX}
               y2={path.cardY}
             >
-              <stop offset="0%" stopColor="rgba(212, 175, 55, 0.55)" />
-              <stop offset="45%" stopColor="rgba(248, 224, 138, 0.28)" />
-              <stop offset="100%" stopColor="rgba(212, 175, 55, 0.1)" />
+              <stop offset="0%" stopColor="rgba(79, 140, 255, 0.6)" />
+              <stop offset="45%" stopColor="rgba(147, 187, 255, 0.3)" />
+              <stop offset="100%" stopColor="rgba(79, 140, 255, 0.1)" />
             </linearGradient>
           ))}
         </defs>

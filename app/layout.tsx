@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Onest } from "next/font/google";
+import { Geist, Geist_Mono, Onest } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -15,63 +21,42 @@ const onest = Onest({
 });
 
 const siteUrl = "https://antonio-junior.vercel.app";
+const title = "Antonio Junior · Desenvolvedor Full-Stack";
+const description =
+  "Desenvolvedor Full-Stack em Itajaí, SC. Node.js, TypeScript, Go, .NET e IA aplicada (RAG, tool calling, MCP). Estudos de caso de ERP, SaaS multi-tenant, integração bancária com mTLS e emissão fiscal em produção.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "AJ Software & Consultoria | Soluções Digitais",
-    template: "%s | AJ Software & Consultoria",
-  },
-  description:
-    "AJ Software & Consultoria — softwares sob medida, MCP Servers, APIs, automações inteligentes e soluções com Inteligência Artificial para empresas.",
+  title: { default: title, template: "%s · Antonio Junior" },
+  description,
   keywords: [
-    "software sob medida",
-    "MCP servers",
-    "inteligência artificial",
-    "automações",
-    "APIs REST",
-    "integrações",
-    "consultoria",
-    "ERP",
-    "dashboards",
-    "AJ Software",
-    "quanto custa um software",
-    "desenvolvimento de aplicativos",
-    "FAQ software",
+    "desenvolvedor full-stack",
+    "Node.js",
+    "TypeScript",
+    "NestJS",
+    "Go",
+    ".NET",
+    "RAG",
+    "pgvector",
+    "MCP",
+    "PostgreSQL",
+    "Docker",
+    "Itajaí",
+    "Santa Catarina",
   ],
-  authors: [{ name: "AJ Software & Consultoria" }],
+  authors: [{ name: "Antonio Junior dos Santos", url: siteUrl }],
   robots: { index: true, follow: true },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "pt_BR",
     url: siteUrl,
-    title: "AJ Software & Consultoria | Soluções Digitais",
-    description:
-      "Desenvolvemos softwares sob medida, servidores MCP, automações e soluções com IA para empresas que querem crescer com tecnologia.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "AJ Software & Consultoria",
-      },
-    ],
+    title,
+    description,
+    images: [{ url: "/assets/images/antonio-junior-foto.png", alt: "Antonio Junior dos Santos" }],
   },
-  alternates: {
-    canonical: "/",
-  },
-  icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/favicon.ico" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "AJ Software & Consultoria | Soluções Digitais",
-    description:
-      "Softwares sob medida, MCP Servers, integrações e Inteligência Artificial para empresas.",
-    images: ["/og-image.png"],
-  },
+  alternates: { canonical: "/" },
+  icons: { icon: [{ url: "/favicon.ico", sizes: "any" }] },
+  twitter: { card: "summary", title, description },
 };
 
 export default function RootLayout({
@@ -80,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${onest.variable} antialiased`}>
+    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${onest.variable} antialiased`}>
       <body className="font-sans">{children}</body>
     </html>
   );
