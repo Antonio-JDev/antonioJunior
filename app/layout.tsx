@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Antonio Junior dos Santos", url: siteUrl }],
   robots: { index: true, follow: true },
+  verification: { google: "GLeZcHfOEnPEiOEVj93GQRGgz56aQU6OnE0NIEVbmQc" },
   openGraph: {
     type: "profile",
     locale: "pt_BR",
